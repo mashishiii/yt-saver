@@ -1,0 +1,37 @@
+# Gradle / Android
+*.iml
+.gradle/
+.kotlin/
+build/
+/captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+.idea/
+.DS_Store
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+
+# 署名ファイル（絶対にコミットしない）
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+signing.env
+*.base64
+*.pem
+*.p12
+
+# ダウンロードした動画・音声（コミットしない）
+*.mp4
+*.m4a
+*.webm
+*.part
+logs/
+*.log

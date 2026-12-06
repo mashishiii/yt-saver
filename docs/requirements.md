@@ -21,7 +21,9 @@
 | --- | --- |
 | 言語・UI | Kotlin + Jetpack Compose（Material 3） |
 | ビルド | AGP 9.5.3 / Gradle 9.6.0 / Kotlin 2.4.21 / Compose BOM 2026.11.01 / JDK 17 |
-| minSdk / targetSdk | ライブラリに合わせて決める / 37 |
+| minSdk / targetSdk | 29（Android 10）/ 37 |
+| ABI | arm64-v8a のみ |
+| ライセンス | GPL-3.0（youtubedl-android に合わせる） |
 | 配布 | GitHub Releases の署名済み APK（`yt-saver-vX.Y.Z.apk`）のみ。Google Play には出さない |
 | テスト端末 | Pixel Fold（Android 17） |
 
@@ -93,3 +95,12 @@
 
 - ffmpeg と Python を中に入れるので APK が大きい。全 ABI だと 200MB 近くになるため、64bit ARM（arm64-v8a）だけに絞る。
 - ネイティブライブラリを展開して使う仕組みなので、`extractNativeLibs`（レガシーパッケージング）を有効にする。
+
+## 決めたこと（実装時）
+
+- **minSdk 29（Android 10）**: ライブラリ自体は 24 から動くが、保存先を MediaStore の Downloads（Android 10 から）に一本化するため。Android 9 以下用の保存処理（ストレージ権限・別の保存経路）を持たずに済む。
+- **arm64-v8a のみ**: youtubedl-android 0.18.1 は arm64-v8a / armeabi-v7a / x86 / x86_64 に対応するが、Python と ffmpeg で 1 ABI あたり約 50MB あるため。
+- **ライセンス GPL-3.0**: youtubedl-android が GPL-3.0 のため。
+- **画質の選び方**: 動画は `-f bv*+ba/b` と `-S res[:高さ],ext:mp4:m4a`（解像度優先・同じなら mp4/m4a）、`--merge-output-format mp4` と `--remux-video mp4` で必ず MP4 にする。音声は `-f ba[ext=m4a]/ba/b -x --audio-format m4a`。
+- **画質の候補**: 動画の最大の高さより上の固定画質（例: 720p までの動画の 1080p）は出さない。
+- **YouTube の JavaScript 対策**: ライブラリが同梱の QuickJS を `--js-runtimes` で yt-dlp に渡す。
